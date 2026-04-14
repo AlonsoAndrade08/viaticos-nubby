@@ -23,6 +23,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
 .logo{font-family:'DM Serif Display',serif;font-size:22px;color:var(--cr);letter-spacing:.02em}
 .logo span{color:var(--ac)}
 .hdr-sub{font-size:12px;color:var(--acs);letter-spacing:.08em;text-transform:uppercase}
+.hdr-auth{display:flex;align-items:center;gap:10px}
+.auth-name{font-size:13px;color:var(--acs)}
+.btn-auth{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;border:1px solid var(--acs);background:transparent;color:var(--acs);transition:all .2s}
+.btn-auth:hover{background:var(--acs);color:var(--vo)}
 .wrap{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem}
 .tabs{display:flex;background:var(--vo);border-radius:10px;padding:5px;margin-bottom:1.75rem;gap:3px}
 .tab{flex:1;padding:9px 6px;font-size:12px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;border:none;background:none;color:var(--acs);border-radius:7px;transition:background .2s,color .2s;letter-spacing:.01em}
@@ -57,6 +61,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
 .alert{padding:11px 16px;border-radius:8px;font-size:14px;margin-bottom:1rem}
 .alert-ok{background:#EAF4EE;color:#1B5E35;border:1px solid #B2DCC2}
 .alert-er{background:var(--rjc);color:var(--rj);border:1px solid #F0C0BB}
+.alert-info{background:var(--azc);color:var(--az);border:1px solid #B5D4F4}
 .badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .b-pend{background:var(--amc);color:var(--am);border:1px solid #E8D090}
 .b-apro{background:#EAF4EE;color:#1B5E35;border:1px solid #B2DCC2}
@@ -87,7 +92,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
 .cCombustible{background:#FDF6E3;color:#B8860B}
 .cPeajes{background:#FEF0E6;color:#A04010}
 .cOtros{background:var(--cro);color:var(--txs)}
-
 /* MODAL */
 .mbg{position:fixed;inset:0;background:rgba(27,58,45,.45);display:flex;align-items:center;justify-content:center;z-index:999;padding:1rem}
 .modal{background:var(--bl);border-radius:14px;border:1px solid var(--bs);width:min(740px,100%);max-height:92vh;overflow-y:auto;padding:1.75rem}
@@ -97,7 +101,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
 .mclose{background:none;border:none;font-size:22px;cursor:pointer;color:var(--txs);line-height:1;flex-shrink:0}
 .mclose:hover{color:var(--tx)}
 .hint{background:var(--cr);border:1px solid var(--bs);border-radius:8px;padding:10px 14px;margin-bottom:1.1rem;font-size:12px;color:var(--txs);line-height:1.6}
-
 /* REG FORM */
 .rform{background:var(--cr);border:1px solid var(--bs);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1.25rem}
 .rftit{font-size:12px;font-weight:600;color:var(--txs);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
@@ -105,44 +108,35 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
 .rgrid .fld label{font-size:11px}
 .rgrid .fld input,.rgrid .fld select{padding:7px 10px;font-size:13px}
 .ract{display:flex;gap:8px;align-items:center;margin-top:10px}
-
-/* FILE UPLOAD — input nativo sobre botón visual */
+/* FILE UPLOAD */
 .fu-wrap{position:relative;flex:1;min-width:0}
 .fu-wrap input[type="file"]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2;font-size:0}
 .fu-btn{display:flex;align-items:center;gap:6px;padding:8px 12px;font-size:12px;font-weight:500;border:1.5px dashed var(--bo);border-radius:7px;background:var(--bl);color:var(--txs);white-space:nowrap;pointer-events:none;width:100%;transition:border-color .15s,color .15s}
 .fu-wrap:hover .fu-btn{border-color:var(--vc);color:var(--vc)}
 .fu-btn.has-file{border-style:solid;border-color:var(--vc);color:var(--vc);background:#EAF4EE}
-
+.fu-uploading{border-color:var(--am)!important;color:var(--am)!important;background:var(--amc)!important}
 .btn-reg{padding:8px 20px;background:var(--vo);color:var(--cr);border:none;border-radius:7px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .btn-reg:hover{background:var(--vm)}
-
 /* REG LIST */
-.ritem{display:grid;grid-template-columns:28px 2fr 1fr 0.9fr 1.2fr 60px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bs);font-size:13px}
+.ritem{display:grid;grid-template-columns:28px 2fr 1fr 0.9fr 1.4fr 60px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bs);font-size:13px}
 .ritem:last-child{border-bottom:none}
-.ritem-edit{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:14px 0;border-bottom:1px solid var(--bs);background:var(--amc);border-radius:8px;padding:12px;margin-bottom:4px}
+.ritem-edit{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;border-bottom:1px solid var(--bs);background:var(--amc);border-radius:8px;padding:12px;margin-bottom:4px}
 .rnum{width:24px;height:24px;background:var(--vo);color:var(--ac);border-radius:50%;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .rdesc{font-weight:500;color:var(--tx)}
 .rdesc-sub{font-size:11px;color:var(--txs);margin-top:1px}
 .rmonto{font-weight:600;color:var(--vo)}
-.rfile{font-size:11px;color:var(--vc);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rfile{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rfile.linked{color:var(--az);text-decoration:none;cursor:pointer}
+.rfile.linked:hover{text-decoration:underline}
 .rfile.none{color:var(--txm)}
 .cfooter{background:var(--vo);border-radius:10px;padding:14px 18px;margin-top:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .csv{font-family:'DM Serif Display',serif;font-size:20px;color:var(--ac)}
 .csl{font-size:11px;color:var(--acs);margin-top:1px}
-
 /* HISTORIAL REGISTROS */
 .hreg-hdr{display:grid;grid-template-columns:1.8fr 1fr 0.8fr 0.8fr 1.2fr;gap:8px;font-size:11px;font-weight:600;color:var(--txs);text-transform:uppercase;letter-spacing:.05em;padding-bottom:8px;border-bottom:1.5px solid var(--cro);margin-bottom:2px}
 .hreg-row{display:grid;grid-template-columns:1.8fr 1fr 0.8fr 0.8fr 1.2fr;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bs);font-size:13px}
 .hreg-row:last-child{border-bottom:none}
-
 /* BALANCE */
-.bgrid2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
-.bcat-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bs)}
-.bcat-row:last-child{border-bottom:none}
-.bbar-w{height:5px;background:var(--bs);border-radius:3px;margin-top:4px;overflow:hidden;width:90px;display:inline-block;vertical-align:middle;margin-left:8px}
-.bbar{height:100%;border-radius:3px;transition:width .4s}
-
-/* BALANCE TABLE */
 .bal-sol-card{background:var(--bl);border:1px solid var(--bs);border-radius:12px;margin-bottom:1.25rem;overflow:hidden}
 .bal-sol-hdr{background:var(--vo);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .bal-sol-name{font-family:'DM Serif Display',serif;font-size:16px;color:var(--cr)}
@@ -162,13 +156,34 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
 .bal-reglist{padding:8px 0 4px;border-top:1px solid var(--bs)}
 .bal-reg-mini{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;color:var(--txs);border-bottom:1px dashed var(--bs)}
 .bal-reg-mini:last-child{border-bottom:none}
+/* DRIVE STATUS */
+.drive-status{display:flex;align-items:center;gap:6px;font-size:12px;padding:6px 12px;border-radius:7px;border:1px solid}
+.drive-ok{background:#EAF4EE;color:#1B5E35;border-color:#B2DCC2}
+.drive-off{background:var(--rjc);color:var(--rj);border-color:#F0C0BB}
+.drive-loading{background:var(--amc);color:var(--am);border-color:#E8D090}
+.spinner{width:12px;height:12px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){
+  .fg,.rgrid{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:1fr 1fr}
+  .sright{flex-direction:column;align-items:flex-end;gap:6px}
+  .ritem{grid-template-columns:24px 1fr 1fr 24px}
+  .hreg-hdr,.hreg-row{grid-template-columns:1fr 1fr 1fr}
+}
 </style>
 </head>
 <body>
 
 <header class="hdr">
   <div class="logo">nubby<span>.</span></div>
-  <div class="hdr-sub">Sistema de Viáticos</div>
+  <div style="display:flex;align-items:center;gap:14px">
+    <div id="drive-status" class="drive-status drive-loading"><span class="spinner"></span> Conectando Drive...</div>
+    <div class="hdr-auth">
+      <span class="auth-name" id="auth-name" style="display:none"></span>
+      <button class="btn-auth" id="btn-signin" onclick="signIn()">Conectar con Google</button>
+      <button class="btn-auth" id="btn-signout" style="display:none" onclick="signOut()">Cerrar sesión</button>
+    </div>
+  </div>
 </header>
 
 <div class="wrap">
@@ -181,7 +196,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
     <button class="tab" onclick="showTab('balance',this)">Balance</button>
   </div>
 
-  <!-- ── NUEVA SOLICITUD ── -->
+  <!-- NUEVA SOLICITUD -->
   <div class="sec active" id="sec-nueva">
     <div id="alert-box"></div>
     <div class="card">
@@ -200,7 +215,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
         <div class="fld"><label>Fecha de regreso</label><input type="date" id="f-regreso"></div>
       </div>
     </div>
-
     <div class="card">
       <p class="ctit">Desglose estimado de gastos</p>
       <div class="gtw">
@@ -215,7 +229,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
         <span class="tamt" id="total-display">$0.00</span>
       </div>
     </div>
-
     <div class="card">
       <p class="ctit">Comentarios</p>
       <div class="fg full">
@@ -230,7 +243,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
     </div>
   </div>
 
-  <!-- ── PENDIENTES ── -->
+  <!-- PENDIENTES -->
   <div class="sec" id="sec-pendientes">
     <div class="mgrid">
       <div class="metric"><div class="mval" id="m-total">0</div><div class="mlbl">Total solicitudes</div></div>
@@ -243,7 +256,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
     </div>
   </div>
 
-  <!-- ── HISTORIAL SOLICITUDES ── -->
+  <!-- HISTORIAL -->
   <div class="sec" id="sec-historial">
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
@@ -260,7 +273,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
     </div>
   </div>
 
-  <!-- ── HISTORIAL DE REGISTROS ── -->
+  <!-- REGISTROS -->
   <div class="sec" id="sec-registros">
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1rem">
@@ -282,7 +295,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
     </div>
   </div>
 
-  <!-- ── BALANCE ── -->
+  <!-- BALANCE -->
   <div class="sec" id="sec-balance">
     <div class="mgrid">
       <div class="metric"><div class="mval" id="bal-sol">0</div><div class="mlbl">Solicitudes</div></div>
@@ -294,7 +307,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
 
 </div>
 
-<!-- ── MODAL COMPROBACIÓN ── -->
+<!-- MODAL COMPROBACIÓN -->
 <div class="mbg" id="modal-comp" style="display:none" onclick="closeModalOut(event)">
   <div class="modal">
     <div class="mhdr">
@@ -304,12 +317,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
       </div>
       <button class="mclose" onclick="closeModal()">×</button>
     </div>
-
     <div class="hint">
-      Registra cada movimiento por separado. Puedes agregar múltiples registros para la misma categoría (ej. 3 cargas de gasolina).
-      El comprobante (nota/factura) es <strong>opcional</strong> — puedes registrar sin adjuntar archivo.
+      Registra cada movimiento por separado. Puedes agregar múltiples registros por categoría.
+      El comprobante es <strong>opcional</strong> — al adjuntarlo se sube automáticamente a Google Drive.
     </div>
-
     <div class="rform">
       <div class="rftit">＋ Nuevo registro</div>
       <div class="rgrid">
@@ -333,16 +344,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
       <div class="ract">
         <div class="fu-wrap">
           <input type="file" id="reg-file" accept=".pdf,.jpg,.jpeg,.png" onchange="onRegFile(this)">
-          <div class="fu-btn" id="reg-file-btn">📎 Adjuntar nota / factura &nbsp;<span style="color:var(--txm);font-size:10px;font-weight:400">(opcional)</span></div>
+          <div class="fu-btn" id="reg-file-btn">📎 Adjuntar nota / factura &nbsp;<span style="color:var(--txm);font-size:10px;font-weight:400">(opcional · se sube a Drive)</span></div>
         </div>
-        <button class="btn-reg" onclick="agregarRegistro()">Agregar</button>
+        <button class="btn-reg" id="btn-agregar" onclick="agregarRegistro()">Agregar</button>
       </div>
       <div id="reg-fname" style="font-size:11px;color:var(--vc);margin-top:6px;padding-left:2px;display:none"></div>
     </div>
-
     <div id="reg-empty" style="text-align:center;padding:1.5rem;color:var(--txm);font-size:13px">Aún no hay registros. Agrega el primero arriba.</div>
     <div id="reg-list" style="display:none"></div>
-
     <div class="cfooter" id="comp-footer" style="display:none">
       <div style="display:flex;gap:20px">
         <div><div class="csv" id="cs-regs">0</div><div class="csl">Registros</div></div>
@@ -353,7 +362,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
         <div class="csv" id="cs-total">$0</div>
       </div>
     </div>
-
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:1.25rem">
       <button class="btn-s" onclick="closeModal()">Cancelar</button>
       <button class="btn-p" onclick="guardarComprobacion()">Guardar</button>
@@ -361,14 +369,125 @@ body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-h
   </div>
 </div>
 
+<!-- Google Identity Services -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
 <script>
+// ── CONFIG GOOGLE DRIVE ──
+const CLIENT_ID   = '498341444926-iue2ol5qapnn9d3ij2ietf66u2kn88g3.apps.googleusercontent.com';
+const FOLDER_ID   = '1vtRObQLV4eytXVvf23xmSss6GP-ewpeW';
+const SCOPES      = 'https://www.googleapis.com/auth/drive.file';
+const DISCOVERY   = 'https://www.googleapis.com/discovery/v1/apis/drive/v3/rest';
+
+let gapiReady  = false;
+let gisReady   = false;
+let tokenClient = null;
+let accessToken = null;
+
+// Cargar GAPI
+function gapiLoaded() {
+  gapi.load('client', async () => {
+    await gapi.client.init({ discoveryDocs: [DISCOVERY] });
+    gapiReady = true;
+    maybeReady();
+  });
+}
+
+// GIS listo
+function gisLoaded() {
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: SCOPES,
+    callback: (resp) => {
+      if (resp.error) { setDriveStatus('off'); return; }
+      accessToken = resp.access_token;
+      gapi.client.setToken({ access_token: accessToken });
+      setDriveStatus('ok');
+      document.getElementById('btn-signin').style.display   = 'none';
+      document.getElementById('btn-signout').style.display  = 'inline-block';
+    }
+  });
+  gisReady = true;
+  maybeReady();
+}
+
+function maybeReady() {
+  if (gapiReady && gisReady) setDriveStatus('off');
+}
+
+function signIn()  { tokenClient.requestAccessToken({ prompt: 'consent' }); }
+function signOut() {
+  google.accounts.oauth2.revoke(accessToken, () => {
+    accessToken = null;
+    gapi.client.setToken(null);
+    setDriveStatus('off');
+    document.getElementById('btn-signin').style.display  = 'inline-block';
+    document.getElementById('btn-signout').style.display = 'none';
+    document.getElementById('auth-name').style.display   = 'none';
+  });
+}
+
+function setDriveStatus(s) {
+  const el = document.getElementById('drive-status');
+  if (s === 'ok') {
+    el.className = 'drive-status drive-ok';
+    el.innerHTML = '✓ Drive conectado';
+  } else if (s === 'off') {
+    el.className = 'drive-status drive-off';
+    el.innerHTML = '⚠ Drive desconectado — <a href="#" onclick="signIn();return false" style="color:inherit;font-weight:600;text-decoration:underline">conectar</a>';
+  } else {
+    el.className = 'drive-status drive-loading';
+    el.innerHTML = '<span class="spinner"></span> Conectando...';
+  }
+}
+
+// ── SUBIR ARCHIVO A DRIVE ──
+async function uploadToDrive(file, nombreSolicitud) {
+  if (!accessToken) return null;
+  const carpetaId = await getOrCreateSubfolder(nombreSolicitud);
+  const metadata  = { name: file.name, parents: [carpetaId] };
+  const form      = new FormData();
+  form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+  form.append('file', file);
+  const res = await fetch(
+    'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink',
+    { method: 'POST', headers: { Authorization: 'Bearer ' + accessToken }, body: form }
+  );
+  if (!res.ok) return null;
+  const data = await res.json();
+  // Hacer el archivo visible para cualquiera con el link
+  await fetch(`https://www.googleapis.com/drive/v3/files/${data.id}/permissions`, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + accessToken, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ role: 'reader', type: 'anyone' })
+  });
+  return { id: data.id, nombre: data.name, url: data.webViewLink };
+}
+
+async function getOrCreateSubfolder(nombre) {
+  // Buscar si ya existe una subcarpeta con ese nombre dentro de FOLDER_ID
+  const q = `name='${nombre.replace(/'/g,"\\'")}' and '${FOLDER_ID}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`;
+  const res = await gapi.client.drive.files.list({ q, fields: 'files(id)', pageSize: 1 });
+  if (res.result.files.length > 0) return res.result.files[0].id;
+  // Crear subcarpeta
+  const create = await gapi.client.drive.files.create({
+    resource: { name: nombre, mimeType: 'application/vnd.google-apps.folder', parents: [FOLDER_ID] },
+    fields: 'id'
+  });
+  return create.result.id;
+}
+
 // ── DATA ──
 let solicitudes = [];
-let nextId = 1;
-let gastosRows = [];
-let currentCompId = null;
-let compRegistros = {};
+let nextId      = 1;
+let gastosRows  = [];
+let currentCompId        = null;
+let compRegistros        = {};
+let regArchivoTemp       = null;
 let regArchivoNombreTemp = null;
+let editandoIdx          = null;
+let editArchivoTemp      = null;
+let editArchivoNombreTemp= null;
 
 // ── TABS ──
 function showTab(t, el) {
@@ -385,7 +504,7 @@ function showTab(t, el) {
 // ── GASTOS ──
 function addGasto(concepto='', cat='', monto='') {
   const tbody = document.getElementById('gastos-body');
-  const idx = gastosRows.length;
+  const idx   = gastosRows.length;
   gastosRows.push({concepto, cat, monto});
   const tr = document.createElement('tr');
   tr.id = 'gr-' + idx;
@@ -405,20 +524,20 @@ function addGasto(concepto='', cat='', monto='') {
   tbody.appendChild(tr);
   calcTotal();
 }
-function updateGasto(i, f, v) { if(gastosRows[i]) gastosRows[i][f]=v; calcTotal(); }
-function delGasto(i) { const r=document.getElementById('gr-'+i); if(r) r.remove(); gastosRows[i]=null; calcTotal(); }
-function calcTotal() {
-  const t = gastosRows.filter(Boolean).reduce((s,g)=>s+(parseFloat(g.monto)||0),0);
-  document.getElementById('total-display').textContent = '$'+t.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+function updateGasto(i,f,v){if(gastosRows[i])gastosRows[i][f]=v;calcTotal();}
+function delGasto(i){const r=document.getElementById('gr-'+i);if(r)r.remove();gastosRows[i]=null;calcTotal();}
+function calcTotal(){
+  const t=gastosRows.filter(Boolean).reduce((s,g)=>s+(parseFloat(g.monto)||0),0);
+  document.getElementById('total-display').textContent='$'+t.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
 }
-function limpiarForm() {
+function limpiarForm(){
   ['f-nombre','f-destino','f-motivo','f-salida','f-regreso','f-comentarios'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
-  const fa=document.getElementById('f-area'); if(fa) fa.value='';
+  const fa=document.getElementById('f-area');if(fa)fa.value='';
   document.getElementById('gastos-body').innerHTML='';
-  gastosRows=[]; calcTotal();
+  gastosRows=[];calcTotal();
   document.getElementById('alert-box').innerHTML='';
 }
-function enviarSolicitud() {
+function enviarSolicitud(){
   const nombre=document.getElementById('f-nombre').value.trim();
   const area=document.getElementById('f-area').value;
   const destino=document.getElementById('f-destino').value.trim();
@@ -428,20 +547,18 @@ function enviarSolicitud() {
   const comentarios=document.getElementById('f-comentarios').value.trim();
   const gastos=gastosRows.filter(Boolean).filter(g=>g.concepto&&g.monto);
   const ab=document.getElementById('alert-box');
-  if (!nombre||!area||!destino||!motivo||!salida||!regreso) {
-    ab.innerHTML='<div class="alert alert-er">Por favor completa todos los campos obligatorios.</div>'; return;
+  if(!nombre||!area||!destino||!motivo||!salida||!regreso){
+    ab.innerHTML='<div class="alert alert-er">Por favor completa todos los campos obligatorios.</div>';return;
   }
-  if (!gastos.length) {
-    ab.innerHTML='<div class="alert alert-er">Agrega al menos un concepto de gasto.</div>'; return;
-  }
+  if(!gastos.length){ab.innerHTML='<div class="alert alert-er">Agrega al menos un concepto de gasto.</div>';return;}
   const total=gastos.reduce((s,g)=>s+(parseFloat(g.monto)||0),0);
   solicitudes.unshift({id:nextId++,nombre,area,destino,motivo,salida,regreso,gastos,total,estado:'Pendiente',fecha:new Date().toISOString().slice(0,10),comentarios,registros:[]});
   ab.innerHTML='<div class="alert alert-ok">✓ Solicitud enviada correctamente.</div>';
-  setTimeout(()=>limpiarForm(), 2000);
+  setTimeout(()=>limpiarForm(),2000);
 }
 
 // ── PENDIENTES ──
-function renderPendientes() {
+function renderPendientes(){
   const pend=solicitudes.filter(s=>s.estado==='Pendiente');
   const apro=solicitudes.filter(s=>s.estado==='Aprobada');
   const monto=pend.reduce((s,x)=>s+x.total,0);
@@ -451,7 +568,7 @@ function renderPendientes() {
   document.getElementById('badge-pend').textContent=pend.length>0?`(${pend.length})`:'';
   const el=document.getElementById('pendientes-list');
   const lista=[...pend,...apro];
-  if (!lista.length){el.innerHTML='<div class="empty">No hay solicitudes activas</div>';return;}
+  if(!lista.length){el.innerHTML='<div class="empty">No hay solicitudes activas</div>';return;}
   el.innerHTML=lista.map(s=>{
     const bc=s.estado==='Aprobada'?'b-apro':'b-pend';
     const ac=s.estado==='Pendiente'
@@ -471,16 +588,16 @@ function renderPendientes() {
     </div>`;
   }).join('');
 }
-function cambiarEstado(id, est) {
+function cambiarEstado(id,est){
   const s=solicitudes.find(x=>x.id===id);
-  if(s){s.estado=est; renderPendientes();}
+  if(s){s.estado=est;renderPendientes();}
 }
 
-// ── HISTORIAL SOLICITUDES ──
-function renderHistorial(filtro) {
+// ── HISTORIAL ──
+function renderHistorial(filtro){
   const lista=filtro==='todas'?solicitudes:solicitudes.filter(s=>s.estado===filtro);
   const el=document.getElementById('historial-list');
-  if (!lista.length){el.innerHTML='<div class="empty">Sin solicitudes</div>';return;}
+  if(!lista.length){el.innerHTML='<div class="empty">Sin solicitudes</div>';return;}
   el.innerHTML=lista.map(s=>{
     const bc=s.estado==='Aprobada'?'b-apro':s.estado==='Rechazada'?'b-rech':s.estado==='Comprobada'?'b-comp':'b-pend';
     const regs=s.registros||[];
@@ -494,33 +611,28 @@ function renderHistorial(filtro) {
       </div>
       <div class="sright">
         <div style="text-align:right"><div class="samt">$${s.total.toLocaleString('es-MX')}</div><div style="margin-top:5px"><span class="badge ${bc}">${s.estado}</span></div></div>
-        ${s.estado==='Comprobada'?`<button class="abtn ab-co" onclick="editarComprobacion(${s.id})">✏️ Editar comprobación</button>`:''}
+        ${s.estado==='Comprobada'?`<button class="abtn ab-co" onclick="editarComprobacion(${s.id})" style="white-space:nowrap">✏️ Editar</button>`:''}
       </div>
     </div>`;
   }).join('');
 }
 
-// ── HISTORIAL REGISTROS ──
-function renderRegistros() {
+// ── REGISTROS ──
+function renderRegistros(){
   const filSol=document.getElementById('fil-sol');
   const curVal=filSol.value;
   filSol.innerHTML='<option value="todas">Todas las solicitudes</option>'+
     solicitudes.filter(s=>(s.registros||[]).length>0).map(s=>
       `<option value="${s.id}"${curVal==s.id?' selected':''}>${s.nombre} — ${s.destino}</option>`
     ).join('');
-
   const filCat=document.getElementById('fil-cat').value;
   let all=[];
-  solicitudes.forEach(s=>{
-    (s.registros||[]).forEach(r=>all.push({...r,solNombre:s.nombre,solArea:s.area,solId:s.id}));
-  });
-  if (filSol.value!=='todas') all=all.filter(r=>r.solId==filSol.value);
-  if (filCat!=='todas') all=all.filter(r=>r.cat===filCat);
-
+  solicitudes.forEach(s=>(s.registros||[]).forEach(r=>all.push({...r,solNombre:s.nombre,solArea:s.area,solId:s.id})));
+  if(filSol.value!=='todas') all=all.filter(r=>r.solId==filSol.value);
+  if(filCat!=='todas') all=all.filter(r=>r.cat===filCat);
   const el=document.getElementById('registros-list');
   const tel=document.getElementById('registros-total');
-  if (!all.length){el.innerHTML='<div class="empty">Sin registros para los filtros seleccionados</div>';tel.style.display='none';return;}
-
+  if(!all.length){el.innerHTML='<div class="empty">Sin registros para los filtros seleccionados</div>';tel.style.display='none';return;}
   el.innerHTML=all.map(r=>`
     <div class="hreg-row">
       <div>
@@ -530,91 +642,61 @@ function renderRegistros() {
       <div><span class="cpill c${r.cat}">${r.cat}</span></div>
       <div style="font-weight:600;color:var(--vo);font-size:13px">$${r.monto.toLocaleString('es-MX',{minimumFractionDigits:2})}</div>
       <div style="font-size:12px;color:var(--txs)">${r.fecha}</div>
-      <div style="font-size:11px;color:${r.archivoNombre?'var(--vc)':'var(--txm)'}">${r.archivoNombre?'📎 '+r.archivoNombre:'Sin comprobante'}</div>
+      <div>${r.driveUrl
+        ?`<a href="${r.driveUrl}" target="_blank" class="rfile linked">📎 ${r.archivoNombre}</a>`
+        :r.archivoNombre
+          ?`<span style="font-size:11px;color:var(--vc)">📎 ${r.archivoNombre}</span>`
+          :`<span style="font-size:11px;color:var(--txm)">Sin comprobante</span>`
+      }</div>
     </div>`).join('');
-
   const total=all.reduce((s,r)=>s+r.monto,0);
   tel.textContent='Total: $'+total.toLocaleString('es-MX',{minimumFractionDigits:2});
   tel.style.display='block';
 }
 
 // ── BALANCE ──
-function renderBalance() {
-  const cats = ['Transporte','Hospedaje','Alimentos','Combustible','Peajes','Otros'];
-  const catColors = {Transporte:'#185FA5',Hospedaje:'#6B35A5',Alimentos:'#1B5E35',Combustible:'#B8860B',Peajes:'#A04010',Otros:'#5A6B62'};
-
-  const elegibles = solicitudes.filter(s => s.estado==='Aprobada' || s.estado==='Comprobada');
-  const totalAuto = elegibles.reduce((s,x)=>s+x.total,0);
-  document.getElementById('bal-sol').textContent   = solicitudes.length;
-  document.getElementById('bal-apro').textContent  = elegibles.length;
-  document.getElementById('bal-total').textContent = '$'+totalAuto.toLocaleString('es-MX');
-
-  const el = document.getElementById('bal-solicitudes');
-  if (!elegibles.length) {
-    el.innerHTML = '<div class="card"><div class="empty">Aún no hay solicitudes aprobadas o comprobadas.</div></div>'; return;
-  }
-
-  el.innerHTML = elegibles.map(s => {
-    const regs = s.registros || [];
-    const esComp = s.estado === 'Comprobada';
-
-    // Estimado por categoría (del desglose de la solicitud)
-    const estimadoCat = {};
-    cats.forEach(c => estimadoCat[c] = 0);
-    (s.gastos||[]).forEach(g => {
-      const c = cats.includes(g.cat) ? g.cat : 'Otros';
-      estimadoCat[c] += parseFloat(g.monto)||0;
-    });
-
-    // Comprobado por categoría (de los registros)
-    const comprobadoCat = {};
-    cats.forEach(c => comprobadoCat[c] = 0);
-    regs.forEach(r => {
-      const c = cats.includes(r.cat) ? r.cat : 'Otros';
-      comprobadoCat[c] += r.monto;
-    });
-
-    // Solo mostrar categorías que tienen estimado O comprobado
-    const catsActivas = cats.filter(c => estimadoCat[c] > 0 || comprobadoCat[c] > 0);
-
-    const totalEst  = catsActivas.reduce((s,c) => s+estimadoCat[c], 0);
-    const totalComp = catsActivas.reduce((s,c) => s+comprobadoCat[c], 0);
-    const totalDiff = totalComp - totalEst;
-
-    const bc = s.estado==='Comprobada' ? 'b-comp' : 'b-apro';
-
-    // Detalle mini de registros por categoría (colapsable visual)
-    const regsPorCat = (cat) => regs.filter(r => (cats.includes(r.cat)?r.cat:'Otros') === cat);
-
-    const filasTabla = catsActivas.map(c => {
-      const est  = estimadoCat[c];
-      const comp = comprobadoCat[c];
-      const diff = comp - est;
-      const diffClass = !esComp ? 'diff-zero' : diff > 0 ? 'diff-neg' : diff < 0 ? 'diff-pos' : 'diff-zero';
-      const diffTxt = !esComp ? '—' : (diff > 0 ? '+' : '') + '$' + diff.toLocaleString('es-MX',{minimumFractionDigits:2});
-      const miniRegs = esComp ? regsPorCat(c).map(r =>
+function renderBalance(){
+  const cats=['Transporte','Hospedaje','Alimentos','Combustible','Peajes','Otros'];
+  const elegibles=solicitudes.filter(s=>s.estado==='Aprobada'||s.estado==='Comprobada');
+  const totalAuto=elegibles.reduce((s,x)=>s+x.total,0);
+  document.getElementById('bal-sol').textContent=solicitudes.length;
+  document.getElementById('bal-apro').textContent=elegibles.length;
+  document.getElementById('bal-total').textContent='$'+totalAuto.toLocaleString('es-MX');
+  const el=document.getElementById('bal-solicitudes');
+  if(!elegibles.length){el.innerHTML='<div class="card"><div class="empty">Aún no hay solicitudes aprobadas o comprobadas.</div></div>';return;}
+  el.innerHTML=elegibles.map(s=>{
+    const regs=s.registros||[];
+    const esComp=s.estado==='Comprobada';
+    const estimadoCat={};cats.forEach(c=>estimadoCat[c]=0);
+    (s.gastos||[]).forEach(g=>{const c=cats.includes(g.cat)?g.cat:'Otros';estimadoCat[c]+=parseFloat(g.monto)||0;});
+    const comprobadoCat={};cats.forEach(c=>comprobadoCat[c]=0);
+    regs.forEach(r=>{const c=cats.includes(r.cat)?r.cat:'Otros';comprobadoCat[c]+=r.monto;});
+    const catsActivas=cats.filter(c=>estimadoCat[c]>0||comprobadoCat[c]>0);
+    const totalEst=catsActivas.reduce((s,c)=>s+estimadoCat[c],0);
+    const totalComp=catsActivas.reduce((s,c)=>s+comprobadoCat[c],0);
+    const bc=s.estado==='Comprobada'?'b-comp':'b-apro';
+    const filasTabla=catsActivas.map(c=>{
+      const est=estimadoCat[c],comp=comprobadoCat[c],diff=comp-est;
+      const dc=!esComp?'diff-zero':diff>0?'diff-neg':diff<0?'diff-pos':'diff-zero';
+      const dt=!esComp?'—':(diff>0?'+':'')+'$'+diff.toLocaleString('es-MX',{minimumFractionDigits:2});
+      const miniRegs=esComp?regs.filter(r=>(cats.includes(r.cat)?r.cat:'Otros')===c).map(r=>
         `<div class="bal-reg-mini">
           <span class="cpill c${c}" style="font-size:9px;padding:2px 6px">${c}</span>
           <span style="flex:1">${r.desc}</span>
           <span style="color:var(--txs)">${r.fecha}</span>
           <span style="font-weight:500;color:var(--vo)">&nbsp;$${r.monto.toLocaleString('es-MX',{minimumFractionDigits:2})}</span>
-          <span style="color:${r.archivoNombre?'var(--vc)':'var(--txm)'};font-size:10px">${r.archivoNombre?'📎':''}</span>
-        </div>`).join('') : '';
-      return `
-        <tr>
-          <td><span class="cpill c${c}">${c}</span>
-            ${miniRegs ? `<div class="bal-reglist">${miniRegs}</div>` : ''}
-          </td>
-          <td>$${est.toLocaleString('es-MX',{minimumFractionDigits:2})}</td>
-          <td>${esComp ? '$'+comp.toLocaleString('es-MX',{minimumFractionDigits:2}) : '<span style="color:var(--txm)">Pendiente</span>'}</td>
-          <td><span class="${diffClass}">${diffTxt}</span></td>
-        </tr>`;
+          ${r.driveUrl?`<a href="${r.driveUrl}" target="_blank" style="color:var(--az);font-size:11px;text-decoration:none" title="Ver en Drive">📎</a>`:r.archivoNombre?'<span style="font-size:10px;color:var(--txm)">📎</span>':''}
+        </div>`).join(''):'';
+      return `<tr>
+        <td><span class="cpill c${c}">${c}</span>${miniRegs?`<div class="bal-reglist">${miniRegs}</div>`:''}</td>
+        <td>$${est.toLocaleString('es-MX',{minimumFractionDigits:2})}</td>
+        <td>${esComp?'$'+comp.toLocaleString('es-MX',{minimumFractionDigits:2}):'<span style="color:var(--txm)">Pendiente</span>'}</td>
+        <td><span class="${dc}">${dt}</span></td>
+      </tr>`;
     }).join('');
-
-    const diffTotal = totalComp - totalEst;
-    const diffTotalClass = !esComp ? 'diff-zero' : diffTotal > 0 ? 'diff-neg' : diffTotal < 0 ? 'diff-pos' : 'diff-zero';
-    const diffTotalTxt = !esComp ? '—' : (diffTotal>0?'+':'') + '$'+diffTotal.toLocaleString('es-MX',{minimumFractionDigits:2});
-
+    const dT=totalComp-totalEst;
+    const dTC=!esComp?'diff-zero':dT>0?'diff-neg':dT<0?'diff-pos':'diff-zero';
+    const dTT=!esComp?'—':(dT>0?'+':'')+'$'+dT.toLocaleString('es-MX',{minimumFractionDigits:2});
     return `
     <div class="bal-sol-card">
       <div class="bal-sol-hdr">
@@ -632,100 +714,96 @@ function renderBalance() {
       </div>
       <div class="bal-sol-body">
         <table class="bal-tbl">
-          <thead>
-            <tr>
-              <th style="width:40%">Categoría / Registros</th>
-              <th>Estimado</th>
-              <th>Comprobado</th>
-              <th>Diferencia</th>
-            </tr>
-          </thead>
+          <thead><tr><th style="width:40%">Categoría / Registros</th><th>Estimado</th><th>Comprobado</th><th>Diferencia</th></tr></thead>
           <tbody>${filasTabla}</tbody>
-          <tfoot>
-            <tr>
-              <td>Total</td>
-              <td>$${totalEst.toLocaleString('es-MX',{minimumFractionDigits:2})}</td>
-              <td>${esComp ? '$'+totalComp.toLocaleString('es-MX',{minimumFractionDigits:2}) : '<span style="color:var(--txm);font-weight:400">Pendiente</span>'}</td>
-              <td><span class="${diffTotalClass}">${diffTotalTxt}</span></td>
-            </tr>
-          </tfoot>
+          <tfoot><tr>
+            <td>Total</td>
+            <td>$${totalEst.toLocaleString('es-MX',{minimumFractionDigits:2})}</td>
+            <td>${esComp?'$'+totalComp.toLocaleString('es-MX',{minimumFractionDigits:2}):'<span style="color:var(--txm);font-weight:400">Pendiente</span>'}</td>
+            <td><span class="${dTC}">${dTT}</span></td>
+          </tr></tfoot>
         </table>
-        ${!esComp ? `<div class="bal-sincomp">Esta solicitud aún no ha sido comprobada — los valores de "Comprobado" y "Diferencia" estarán disponibles una vez que se registren los gastos reales.</div>` : ''}
+        ${!esComp?`<div class="bal-sincomp">Esta solicitud aún no ha sido comprobada — los valores estarán disponibles una vez que se registren los gastos reales.</div>`:''}
       </div>
     </div>`;
   }).join('');
 }
 
 // ── MODAL COMPROBACIÓN ──
-function abrirComprobacion(id) {
-  currentCompId=id;
-  regArchivoNombreTemp=null;
+function abrirComprobacion(id){
+  currentCompId=id; editandoIdx=null;
+  regArchivoTemp=null; regArchivoNombreTemp=null;
   const s=solicitudes.find(x=>x.id===id);
   document.getElementById('modal-title').textContent='Comprobación — '+s.nombre;
   document.getElementById('modal-sub').textContent=s.destino+' · '+s.motivo+' · '+s.salida+' → '+s.regreso;
-  if (!compRegistros[id]) compRegistros[id]=s.registros?[...s.registros]:[];
-  resetRegForm();
-  renderRegList();
+  if(!compRegistros[id]) compRegistros[id]=s.registros?[...s.registros]:[];
+  resetRegForm();renderRegList();
   document.getElementById('modal-comp').style.display='flex';
 }
+function editarComprobacion(id){editandoIdx=null;abrirComprobacion(id);}
 
-function onRegFile(input) {
-  const file=input.files[0];
-  if (!file) return;
-  if (file.size>5*1024*1024){alert('El archivo supera 5 MB');input.value='';return;}
-  regArchivoNombreTemp=file.name;
+function onRegFile(input){
+  const file=input.files[0];if(!file)return;
+  if(file.size>10*1024*1024){alert('El archivo supera 10 MB');input.value='';return;}
+  regArchivoTemp=file; regArchivoNombreTemp=file.name;
   const btn=document.getElementById('reg-file-btn');
-  btn.textContent='✓ '+file.name;
-  btn.classList.add('has-file');
+  btn.textContent='✓ '+file.name; btn.classList.add('has-file');
   const nm=document.getElementById('reg-fname');
   nm.textContent='📎 '+file.name; nm.style.display='block';
 }
 
-function agregarRegistro() {
+async function agregarRegistro(){
   const desc=document.getElementById('reg-desc').value.trim();
   const cat=document.getElementById('reg-cat').value;
   const monto=parseFloat(document.getElementById('reg-monto').value);
   const fecha=document.getElementById('reg-fecha').value;
-  if (!desc||!cat||!monto||!fecha){alert('Completa descripción, categoría, monto y fecha.');return;}
-  if (!compRegistros[currentCompId]) compRegistros[currentCompId]=[];
-  compRegistros[currentCompId].push({desc,cat,monto,fecha,archivoNombre:regArchivoNombreTemp||null});
-  resetRegForm();
-  renderRegList();
+  if(!desc||!cat||!monto||!fecha){alert('Completa descripción, categoría, monto y fecha.');return;}
+  const btnA=document.getElementById('btn-agregar');
+  btnA.disabled=true; btnA.textContent='Guardando...';
+  let driveUrl=null;
+  const s=solicitudes.find(x=>x.id===currentCompId);
+  const carpetaNombre=`${s.nombre} — ${s.destino} ${s.salida}`;
+  if(regArchivoTemp && accessToken){
+    const btn=document.getElementById('reg-file-btn');
+    btn.classList.add('fu-uploading'); btn.textContent='⬆ Subiendo a Drive...';
+    try{ const r=await uploadToDrive(regArchivoTemp,carpetaNombre); if(r) driveUrl=r.url; }catch(e){}
+    btn.classList.remove('fu-uploading');
+  }
+  if(!compRegistros[currentCompId]) compRegistros[currentCompId]=[];
+  compRegistros[currentCompId].push({desc,cat,monto,fecha,archivoNombre:regArchivoNombreTemp||null,driveUrl});
+  resetRegForm(); renderRegList();
+  btnA.disabled=false; btnA.textContent='Agregar';
 }
 
-function resetRegForm() {
+function resetRegForm(){
   ['reg-desc','reg-monto','reg-fecha'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
-  const rc=document.getElementById('reg-cat'); if(rc) rc.value='';
-  const rf=document.getElementById('reg-file'); if(rf) rf.value='';
-  regArchivoNombreTemp=null;
+  const rc=document.getElementById('reg-cat');if(rc)rc.value='';
+  const rf=document.getElementById('reg-file');if(rf)rf.value='';
+  regArchivoTemp=null; regArchivoNombreTemp=null;
   const btn=document.getElementById('reg-file-btn');
-  if(btn){btn.textContent='📎 Adjuntar nota / factura';btn.classList.remove('has-file');}
+  if(btn){btn.textContent='📎 Adjuntar nota / factura';btn.classList.remove('has-file','fu-uploading');}
   const nm=document.getElementById('reg-fname');
   if(nm){nm.style.display='none';nm.textContent='';}
 }
 
-function eliminarRegistro(idx) {
-  if (!confirm('¿Eliminar este registro?')) return;
+function eliminarRegistro(idx){
+  if(!confirm('¿Eliminar este registro?'))return;
   compRegistros[currentCompId].splice(idx,1);
   renderRegList();
 }
 
-let editandoIdx = null;
-
-function renderRegList() {
+function renderRegList(){
   const regs=compRegistros[currentCompId]||[];
   const emptyEl=document.getElementById('reg-empty');
   const listEl=document.getElementById('reg-list');
   const footer=document.getElementById('comp-footer');
-  if (!regs.length){emptyEl.style.display='block';listEl.style.display='none';footer.style.display='none';return;}
+  if(!regs.length){emptyEl.style.display='block';listEl.style.display='none';footer.style.display='none';return;}
   emptyEl.style.display='none';listEl.style.display='block';footer.style.display='flex';
-
-  listEl.innerHTML = regs.map((r,i) => {
-    if (editandoIdx === i) {
-      // FILA EN MODO EDICIÓN
-      return `<div class="ritem-edit" id="ritem-edit-${i}">
+  listEl.innerHTML=regs.map((r,i)=>{
+    if(editandoIdx===i){
+      return `<div class="ritem-edit">
         <div class="rnum" style="background:var(--am);color:#fff">${i+1}</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:span 4">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           <div class="fld"><label>Descripción</label>
             <input type="text" id="edit-desc" value="${r.desc}" style="padding:6px 10px;font-size:13px;border:1px solid var(--bo);border-radius:7px;font-family:'DM Sans',sans-serif;background:var(--bl);color:var(--tx)">
           </div>
@@ -745,34 +823,38 @@ function renderRegList() {
           <div class="fld"><label>Fecha</label>
             <input type="date" id="edit-fecha" value="${r.fecha}" style="padding:6px 10px;font-size:13px;border:1px solid var(--bo);border-radius:7px;font-family:'DM Sans',sans-serif;background:var(--bl);color:var(--tx)">
           </div>
-          <div class="fld" style="grid-column:span 2"><label>Comprobante ${r.archivoNombre?'(actual: '+r.archivoNombre+')':'(ninguno)'}</label>
-            <div class="fu-wrap" style="max-width:100%">
+          <div class="fld" style="grid-column:span 2">
+            <label>Comprobante ${r.archivoNombre?'(actual: <a href="'+(r.driveUrl||'#')+'" target="_blank" style="color:var(--az)">'+r.archivoNombre+'</a>)':'(ninguno)'}</label>
+            <div class="fu-wrap">
               <input type="file" id="edit-file" accept=".pdf,.jpg,.jpeg,.png" onchange="onEditFile(this)">
-              <div class="fu-btn" id="edit-file-btn">📎 ${r.archivoNombre ? 'Cambiar archivo' : 'Adjuntar nota / factura'} <span style="color:var(--txm);font-size:10px">(opcional)</span></div>
+              <div class="fu-btn" id="edit-file-btn">📎 ${r.archivoNombre?'Cambiar comprobante':'Adjuntar comprobante'} <span style="color:var(--txm);font-size:10px">(opcional)</span></div>
             </div>
             <div id="edit-fname" style="font-size:11px;color:var(--vc);margin-top:4px;display:none"></div>
           </div>
         </div>
-        <div style="display:flex;gap:6px;align-items:flex-start;padding-top:20px">
-          <button onclick="guardarEdicion(${i})" style="padding:6px 12px;background:var(--vo);color:var(--cr);border:none;border-radius:7px;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap">Guardar</button>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:20px">
+          <button id="btn-guardar-edit-${i}" onclick="guardarEdicion(${i})" style="padding:6px 12px;background:var(--vo);color:var(--cr);border:none;border-radius:7px;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer">Guardar</button>
           <button onclick="cancelarEdicion()" style="padding:6px 10px;background:transparent;color:var(--txs);border:1px solid var(--bo);border-radius:7px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer">✕</button>
         </div>
       </div>`;
     }
-    // FILA NORMAL
+    const fileCell=r.driveUrl
+      ?`<a href="${r.driveUrl}" target="_blank" class="rfile linked">📎 ${r.archivoNombre}</a>`
+      :r.archivoNombre
+        ?`<span class="rfile" style="color:var(--vc)">📎 ${r.archivoNombre}</span>`
+        :`<span class="rfile none">Sin comprobante</span>`;
     return `<div class="ritem">
       <div class="rnum">${i+1}</div>
       <div><div class="rdesc">${r.desc}</div><div class="rdesc-sub">${r.fecha}</div></div>
       <div><span class="cpill c${r.cat}">${r.cat}</span></div>
       <div class="rmonto">$${r.monto.toLocaleString('es-MX',{minimumFractionDigits:2})}</div>
-      <div class="rfile${r.archivoNombre?'':' none'}" title="${r.archivoNombre||''}">${r.archivoNombre?'📎 '+r.archivoNombre:'Sin comprobante'}</div>
+      <div>${fileCell}</div>
       <div style="display:flex;gap:4px">
-        <button class="del-btn" title="Editar" onclick="iniciarEdicion(${i})" style="color:var(--txs);font-size:14px">✏️</button>
+        <button class="del-btn" title="Editar" onclick="iniciarEdicion(${i})" style="font-size:14px">✏️</button>
         <button class="del-btn" title="Eliminar" onclick="eliminarRegistro(${i})">×</button>
       </div>
     </div>`;
   }).join('');
-
   const total=regs.reduce((s,r)=>s+r.monto,0);
   const conDoc=regs.filter(r=>r.archivoNombre).length;
   document.getElementById('cs-regs').textContent=regs.length;
@@ -780,75 +862,75 @@ function renderRegList() {
   document.getElementById('cs-total').textContent='$'+total.toLocaleString('es-MX',{minimumFractionDigits:2});
 }
 
-let editArchivoNombreTemp = null;
+function iniciarEdicion(idx){editandoIdx=idx;editArchivoTemp=null;editArchivoNombreTemp=null;renderRegList();}
+function cancelarEdicion(){editandoIdx=null;editArchivoTemp=null;editArchivoNombreTemp=null;renderRegList();}
 
-function iniciarEdicion(idx) {
-  editandoIdx = idx;
-  editArchivoNombreTemp = null;
+function onEditFile(input){
+  const file=input.files[0];if(!file)return;
+  if(file.size>10*1024*1024){alert('El archivo supera 10 MB');input.value='';return;}
+  editArchivoTemp=file; editArchivoNombreTemp=file.name;
+  const btn=document.getElementById('edit-file-btn');
+  if(btn){btn.textContent='✓ '+file.name;btn.classList.add('has-file');}
+  const nm=document.getElementById('edit-fname');
+  if(nm){nm.textContent='📎 '+file.name;nm.style.display='block';}
+}
+
+async function guardarEdicion(idx){
+  const desc=document.getElementById('edit-desc').value.trim();
+  const cat=document.getElementById('edit-cat').value;
+  const monto=parseFloat(document.getElementById('edit-monto').value);
+  const fecha=document.getElementById('edit-fecha').value;
+  if(!desc||!cat||!monto||!fecha){alert('Completa todos los campos obligatorios.');return;}
+  const btnG=document.getElementById('btn-guardar-edit-'+idx);
+  if(btnG){btnG.disabled=true;btnG.textContent='Guardando...';}
+  const reg=compRegistros[currentCompId][idx];
+  reg.desc=desc;reg.cat=cat;reg.monto=monto;reg.fecha=fecha;
+  if(editArchivoTemp && accessToken){
+    const s=solicitudes.find(x=>x.id===currentCompId);
+    const carpetaNombre=`${s.nombre} — ${s.destino} ${s.salida}`;
+    try{
+      const r=await uploadToDrive(editArchivoTemp,carpetaNombre);
+      if(r){reg.archivoNombre=r.nombre;reg.driveUrl=r.url;}
+    }catch(e){}
+  }else if(editArchivoNombreTemp){
+    reg.archivoNombre=editArchivoNombreTemp;
+  }
+  editandoIdx=null;editArchivoTemp=null;editArchivoNombreTemp=null;
   renderRegList();
 }
 
-function cancelarEdicion() {
-  editandoIdx = null;
-  editArchivoNombreTemp = null;
-  renderRegList();
-}
-
-function onEditFile(input) {
-  const file = input.files[0];
-  if (!file) return;
-  if (file.size > 5*1024*1024) { alert('El archivo supera 5 MB'); input.value=''; return; }
-  editArchivoNombreTemp = file.name;
-  const btn = document.getElementById('edit-file-btn');
-  if (btn) { btn.textContent = '✓ ' + file.name; btn.classList.add('has-file'); }
-  const nm = document.getElementById('edit-fname');
-  if (nm) { nm.textContent = '📎 ' + file.name; nm.style.display = 'block'; }
-}
-
-function guardarEdicion(idx) {
-  const desc  = document.getElementById('edit-desc').value.trim();
-  const cat   = document.getElementById('edit-cat').value;
-  const monto = parseFloat(document.getElementById('edit-monto').value);
-  const fecha = document.getElementById('edit-fecha').value;
-  if (!desc || !cat || !monto || !fecha) { alert('Completa todos los campos obligatorios.'); return; }
-  const reg = compRegistros[currentCompId][idx];
-  reg.desc  = desc;
-  reg.cat   = cat;
-  reg.monto = monto;
-  reg.fecha = fecha;
-  if (editArchivoNombreTemp) reg.archivoNombre = editArchivoNombreTemp;
-  editandoIdx = null;
-  editArchivoNombreTemp = null;
-  renderRegList();
-}
-
-function editarComprobacion(id) {
-  editandoIdx = null;
-  editArchivoNombreTemp = null;
-  abrirComprobacion(id);
-}
-
-function guardarComprobacion() {
+function guardarComprobacion(){
   const s=solicitudes.find(x=>x.id===currentCompId);
   s.registros=[...(compRegistros[currentCompId]||[])];
-  if (s.registros.length>0) s.estado='Comprobada';
+  if(s.registros.length>0) s.estado='Comprobada';
   closeModal();
-  // Refrescar la vista activa
-  const activeTab = document.querySelector('.tab.active');
-  if (activeTab) {
-    const txt = activeTab.textContent.trim().toLowerCase();
-    if (txt.includes('historial')) renderHistorial('todas');
-    else if (txt.includes('balance')) renderBalance();
-    else if (txt.includes('registros')) renderRegistros();
+  const activeTab=document.querySelector('.tab.active');
+  if(activeTab){
+    const txt=activeTab.textContent.trim().toLowerCase();
+    if(txt.includes('historial')) renderHistorial('todas');
+    else if(txt.includes('balance')) renderBalance();
+    else if(txt.includes('registros')) renderRegistros();
     else renderPendientes();
   }
 }
 function closeModal(){
-  editandoIdx=null; editArchivoNombreTemp=null;
+  editandoIdx=null;editArchivoTemp=null;editArchivoNombreTemp=null;
   document.getElementById('modal-comp').style.display='none';
-  currentCompId=null; regArchivoNombreTemp=null;
+  currentCompId=null;regArchivoTemp=null;regArchivoNombreTemp=null;
 }
 function closeModalOut(e){if(e.target===document.getElementById('modal-comp'))closeModal();}
+
+// ── CARGAR GAPI Y GIS ──
+window.addEventListener('load', () => {
+  const s1=document.createElement('script');
+  s1.src='https://apis.google.com/js/api.js';
+  s1.onload=()=>gapiLoaded();
+  document.body.appendChild(s1);
+  const s2=document.createElement('script');
+  s2.src='https://accounts.google.com/gsi/client';
+  s2.onload=()=>gisLoaded();
+  document.body.appendChild(s2);
+});
 
 // ── INIT ──
 addGasto('','','');
